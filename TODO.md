@@ -12,6 +12,8 @@ The current preview follows one ladder graph through four chapters. The intended
 - [x] Add a collapsible sidebar, adjustable text size and a light/dark toggle. Keep reader preferences across chapters and show the step count at intermediate widths.
 - [x] Remove the right-hand contents list and let all six pages fill the space when the sidebar closes. Pair diagrams with their explanations on wide screens.
 - [x] Explain the uniform draw from 41 sets on the overview and when larger sets get more weight.
+- [x] Organize the [editable pages](pages/) by topic and [build the site](README.md#preview-and-publish) from source with GitHub Actions.
+- [x] Keep the search index in sync with the articles, including formulas and interactive sections.
 
 ### Before the first reader test
 
@@ -21,7 +23,7 @@ The current preview follows one ladder graph through four chapters. The intended
 | [Independent sets](https://one-over-z.github.io/independent-sets.html) | Can a reader derive 17/41 for an empty first column? |
 | [The hard-core model](https://one-over-z.github.io/hard-core.html) | Why does each set have probability 1/41 at λ = 1 while size two has probability 18/41? |
 | [Self-reduction](https://one-over-z.github.io/self-reduction.html) | Connect the two definitions of Z and illustrate how to estimate the count from a product of probabilities. |
-| [Glauber dynamics](https://one-over-z.github.io/glauber.html) | Compare Step with Sample. Explain why the first step from the empty set is biased. Check that search snippets match the widget. |
+| [Glauber dynamics](https://one-over-z.github.io/glauber.html) | Compare Step with Sample. Explain why the first step from the empty set is biased. |
 
 Ask two newcomers to read independently for 30 minutes. Record the first sentence that stops each reader. Revise shared sticking points and check that both readers can explain how counting and sampling help each other.
 
@@ -31,4 +33,4 @@ Compare rapid mixing and correlation decay through a shared hard-core model over
 
 ## Publishing
 
-The repository contains the generated website. Keep the editable Quarto sources separate until the team agrees on their location, authorship and reuse terms. Verify navigation, search, formulas, Sample, the activity slider and Step after each release.
+Edit the [Quarto pages](pages/) and publish via Git. The team still needs to agree on authorship and reuse terms. Verify navigation, search, formulas, Sample, the activity slider and Step after each release.
