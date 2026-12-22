@@ -1,5 +1,5 @@
-import * as tabsets from "./tabsets/tabsets.js";
-import * as scrollableRegions from "./scrollable-regions/scrollable-regions.js";
+import * as tabsets from "./tabsets.js";
+import * as scrollableRegions from "./scrollable-regions.js";
 
 const sectionChanged = new CustomEvent("quarto-sectionChanged", {
   detail: {},
