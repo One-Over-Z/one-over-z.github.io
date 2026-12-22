@@ -1,0 +1,135 @@
+/* Keep the same scale and layout as the light edition. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111823;
+  --wash: #182232;
+  --line: #34445c;
+  --ink: #e3ebf7;
+  --muted: #acbdd4;
+  --blue: #99bcff;
+  --selected: #263e62;
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink);
+  --bs-heading-color: var(--ink);
+  --bs-border-color: var(--line);
+  --bs-link-color: var(--blue);
+  --bs-link-color-rgb: 153, 188, 255;
+  --bs-link-hover-color-rgb: 192, 215, 255;
+  --bs-secondary-color: var(--muted);
+  --quarto-body-color: var(--ink);
+  --quarto-body-bg: var(--paper);
+  --quarto-border-color: var(--line);
+  background: var(--paper);
+}
+html[data-theme="dark"] ::selection { background: #365680; color: white; }
+html[data-theme="dark"] :focus-visible { outline-color: var(--blue); }
+html[data-theme="dark"] .deck p { color: #c9d6e9; }
+
+/* Chapter navigation, breadcrumbs and mobile toolbar. */
+html[data-theme="dark"] #quarto-sidebar { border-color: var(--line) !important; }
+html[data-theme="dark"] .sidebar-title a::before { filter: brightness(1.65); }
+html[data-theme="dark"] #quarto-sidebar .sidebar-item-text { color: var(--ink); }
+html[data-theme="dark"] #quarto-sidebar .sidebar-item-toggle.sidebar-link,
+html[data-theme="dark"] #quarto-sidebar .chapter-number,
+html[data-theme="dark"] #TOC a.nav-link {
+  color: var(--muted);
+  border-color: var(--line);
+}
+html[data-theme="dark"] #quarto-sidebar .sidebar-item-container:has(> a.active) {
+  background: var(--selected);
+}
+html[data-theme="dark"] #quarto-sidebar .sidebar-item-text:is(.active, :hover),
+html[data-theme="dark"] #TOC a.nav-link:is(.active, :hover) {
+  color: var(--blue) !important;
+  border-color: var(--blue);
+}
+html[data-theme="dark"] #quarto-header .quarto-secondary-nav {
+  background: var(--wash);
+  border-color: var(--line);
+}
+html[data-theme="dark"] #quarto-header :is(.btn, .breadcrumb a),
+html[data-theme="dark"] .quarto-title-breadcrumbs .breadcrumb li:last-of-type a {
+  color: var(--muted);
+}
+
+/* Quarto gives inline and detached search separate, fixed light colors. */
+html[data-theme="dark"] :is(#quarto-search, #quarto-search-results, .aa-DetachedOverlay)
+  :is(.aa-Form, .aa-Panel, .aa-DetachedFormContainer, .aa-DetachedContainer) {
+  background: var(--wash);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: none;
+}
+html[data-theme="dark"] #quarto-search .aa-Form { background: var(--paper); }
+html[data-theme="dark"] .aa-Form:focus-within { outline-color: var(--blue); }
+html[data-theme="dark"] :is(#quarto-search, .aa-DetachedOverlay)
+  :is(.aa-Input, .aa-Label svg, .aa-ClearButton, .aa-DetachedCancelButton, .aa-SubmitIcon) {
+  color: var(--ink);
+}
+html[data-theme="dark"] :is(#quarto-search, .aa-DetachedOverlay) .aa-Input::placeholder,
+html[data-theme="dark"] #quarto-search .aa-DetachedSearchButtonIcon { color: var(--muted); }
+html[data-theme="dark"] .aa-Item[aria-selected="true"] { --result-bg: var(--selected); }
+html[data-theme="dark"] :is(#quarto-search-results, .aa-DetachedOverlay) .aa-Item .search-item {
+  border-color: var(--line);
+  background: var(--result-bg, var(--wash)) !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .search-item :is(.search-result-section, .search-result-text, .search-result-title-container, .search-result-text-container) {
+  color: inherit !important;
+  background: transparent !important;
+}
+html[data-theme="dark"] .search-item .search-match {
+  color: white !important;
+  background: #365680 !important;
+}
+
+/* Mathematics and reference notes. */
+html[data-theme="dark"] main math { color: inherit; }
+html[data-theme="dark"] .table {
+  --bs-table-color: var(--ink);
+  --bs-table-bg: var(--paper);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .table > thead {
+  --bs-table-bg: var(--wash);
+  border-color: #536989;
+}
+html[data-theme="dark"] div.callout.callout-note {
+  border-color: var(--line);
+  border-left-color: var(--blue);
+}
+html[data-theme="dark"] div.callout.callout-note > .callout-header { background: var(--selected); }
+html[data-theme="dark"] .callout-note .callout-icon::before { filter: brightness(1.6); }
+html[data-theme="dark"] .tippy-box[data-theme~="quarto"] {
+  background: var(--wash);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme="dark"] .tippy-box[data-theme~="quarto"] > .tippy-arrow { opacity: 0; }
+
+/* The ladder, activity slider and probability bars. */
+html[data-theme="dark"] :is(.lab, .weights) { background: var(--wash); border-color: var(--line); }
+html[data-theme="dark"] .graph { background-image: radial-gradient(#344760 .8px, transparent .9px); }
+html[data-theme="dark"] .lattice svg { color: #798eae; }
+html[data-theme="dark"] .vertices button {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: #859cbe;
+}
+html[data-theme="dark"] .vertices button.chosen,
+html[data-theme="dark"] .actions .draw {
+  color: #0d203e;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+html[data-theme="dark"] .vertices button.visited { outline-color: #ffcb84; }
+html[data-theme="dark"] .actions .draw:hover { background: #c0d7ff; }
+html[data-theme="dark"] :is(.controls, .lab-label, .actions .clear) { border-color: var(--line); color: var(--muted); }
+html[data-theme="dark"] .controls .set { color: var(--ink); }
+html[data-theme="dark"] .actions .clear:hover { color: var(--blue); }
+html[data-theme="dark"] :is(.feedback, .summary) {
+  color: var(--muted);
+  background: var(--paper);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .bars > div > div { background: var(--line); }

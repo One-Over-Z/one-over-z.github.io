@@ -9,6 +9,7 @@ The current preview follows one ladder graph through four chapters. The intended
 - [x] Draft the overview, four chapters and further reading in English.
 - [x] Verify the ladder counts, all internal links and the three interactive examples in the local build.
 - [x] Make the original repository public and add the compiled website for GitHub Pages.
+- [x] Add a collapsible sidebar, adjustable text size and a light/dark toggle. Keep reader preferences across chapters and show the step count at intermediate widths.
 
 ### Before the first reader test
 
@@ -18,7 +19,7 @@ The current preview follows one ladder graph through four chapters. The intended
 | [Independent sets](https://one-over-z.github.io/independent-sets.html) | Can a reader derive 17/41 for an empty first column? |
 | [The hard-core model](https://one-over-z.github.io/hard-core.html) | Why does each set have probability 1/41 at λ = 1 while size two has probability 18/41? |
 | [Self-reduction](https://one-over-z.github.io/self-reduction.html) | Connect the two definitions of Z and illustrate how to estimate the count from a product of probabilities. |
-| [Glauber dynamics](https://one-over-z.github.io/glauber.html) | Compare Step with Sample. Fix the hidden step counter at intermediate widths and the search snippet for the widget. |
+| [Glauber dynamics](https://one-over-z.github.io/glauber.html) | Compare Step with Sample. Explain why the first step from the empty set is biased. Check that search snippets match the widget. |
 
 Ask two newcomers to read independently for 30 minutes. Record the first sentence that stops each reader. Revise shared sticking points and check that both readers can explain how counting and sampling help each other.
 
