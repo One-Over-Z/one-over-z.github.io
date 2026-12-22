@@ -28,9 +28,15 @@ The blue vertices form an **independent set**. Try to add another vertex. If a n
 
 ## Reading path {#path}
 
-<ol class="reading-path">
-<li><a href="./independent-sets.html">Independent sets</a><p>Why does this ladder have exactly 41 independent sets?</p></li>
-<li><a href="./hard-core.html">The hard-core model</a><p>Larger sets get more weight when λ&nbsp;&gt;&nbsp;1 and less when 0&nbsp;&lt;&nbsp;λ&nbsp;&lt;&nbsp;1.</p></li>
-<li><a href="./self-reduction.html">Self-reduction</a><p>Use counts to sample, then use samples to estimate a count.</p></li>
-<li><a href="./glauber.html">Glauber dynamics</a><p>How close to uniform can we get by updating one vertex at a time?</p></li>
-</ol>
+::: {.reading-path}
+
+1. [Independent sets](independent-sets.qmd)
+   [Why does this ladder have exactly 41 independent sets?]{.description}
+2. [The hard-core model](hard-core.qmd)
+   [Larger sets get more weight when λ&nbsp;>&nbsp;1 and less when 0&nbsp;<&nbsp;λ&nbsp;<&nbsp;1.]{.description}
+3. [Self-reduction](self-reduction.qmd)
+   [Use counts to sample, then use samples to estimate a count.]{.description}
+4. [Glauber dynamics](glauber.qmd)
+   [How close to uniform can we get by updating one vertex at a time?]{.description}
+
+:::

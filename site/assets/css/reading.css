@@ -98,12 +98,12 @@ main.content .lab:has(.vertices button:disabled) .lab-label { display: block; }
 }
 
 /* Let the explanation and the live example share a row when both fit. */
-.example { margin-block: 1.15em; }
-#overview .deck p, .reading-path p { text-wrap: pretty; }
+:where(div, section).example { margin-block: 1.15em; }
+#overview .deck p, .reading-path .description { text-wrap: pretty; }
 .example h2 { margin-top: 0; }
 #overview .example > .lab { margin-bottom: 1em; }
-.example > :last-child, .example > section > :last-child { margin-bottom: 0; }
-.reading-path {
+:where(div, section).example > :last-child, .example > section > :last-child { margin-bottom: 0; }
+.reading-path ol {
   display: grid; grid-template-columns: 1fr; gap: .9em 1.3em;
   list-style: decimal-leading-zero inside; padding: 0; margin: 0;
 }
@@ -111,20 +111,20 @@ main.content .lab:has(.vertices button:disabled) .lab-label { display: block; }
 .reading-path li::marker { color: var(--muted); font: 500 .8em/1.4 var(--sans); }
 .reading-path a { font-size: 1.06em; font-weight: 600; text-decoration: none; }
 .reading-path a:hover { text-decoration: underline; }
-.reading-path p { margin: .26em 0 0; font-size: .94em; color: var(--muted); line-height: 1.45; }
+.reading-path .description { display: block; margin: .26em 0 0; font-size: .94em; color: var(--muted); line-height: 1.45; }
 @container (min-width: 32em) {
-  .reading-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reading-path ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @container (min-width: 54em) and (min-width: 920px) {
-  .example {
+  :where(div, section).example {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(490px, 50%);
     grid-template-rows: auto auto 1fr; column-gap: 2em;
   }
   .example > :is(.lab, .weights) {
     grid-column: 2; grid-row: 1 / 4; margin: 0; align-self: start;
   }
-  .example > :not(.lab, .weights) { grid-column: 1; }
+  :where(div, section).example > :not(.lab, .weights) { grid-column: 1; }
   #overview .example { grid-template-rows: auto; align-items: center; }
   #overview .example > .lab { grid-row: 1; align-self: center; margin-bottom: 0; }
-  .reading-path { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .reading-path ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

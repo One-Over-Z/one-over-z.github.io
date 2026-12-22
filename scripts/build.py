@@ -5,6 +5,8 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from search_index import update_search
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_build" / "site"
 
@@ -31,6 +33,7 @@ def build():
         if not (rendered / "search.json").is_file():
             raise ValueError("Missing search index")
 
+        update_search(rendered)
         if OUTPUT.exists():
             shutil.rmtree(OUTPUT)
         shutil.copytree(rendered, OUTPUT)
