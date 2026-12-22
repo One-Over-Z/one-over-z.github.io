@@ -1,11 +1,25 @@
 /* The controls retain a stable size as the reader scales the text. */
 :root { --paper: #fff; --book-size: 1rem; }
 body { background: var(--paper); }
-main.content { font-size: var(--book-size); line-height: 1.65; }
-main .cover-title { font-size: clamp(1.95em, 4.15vw, 3em); }
-main h1.title { font-size: 2.15em; }
-main h2 { font-size: 1.55em; }
-main .deck p { font-size: 1.1em; }
+/* One optional sidebar and a fluid article. Quarto uses these lines for chapter links too. */
+#quarto-content.page-columns {
+  --rail: 0px;
+  --gutter: clamp(14px, 1.7vw, 24px);
+  grid-template-columns:
+    [screen-start screen-start-inset page-start page-start-inset body-start-outset]
+    var(--rail) [body-start] var(--gutter)
+    [body-content-start] minmax(0, 1fr) [body-content-end]
+    var(--gutter) [body-end body-end-outset page-end-inset page-end screen-end-inset screen-end];
+}
+#quarto-content > :is(main.content, nav.page-navigation) { min-width: 0; max-width: none; margin-inline: 0; }
+main.content { container-type: inline-size; }
+main.content #title-block-header { margin: 0 0 .8em; }
+main.content .quarto-title-breadcrumbs .breadcrumb { margin-bottom: .45em; font-size: .84rem; }
+main.content #title-block-header + p { margin-bottom: .75em; }
+main.content .quarto-title h1 .chapter-number { color: var(--blue); }
+main.content .table > :is(thead, tbody) > tr > * { padding-block: .27em; }
+main.content .callout { margin-block: .95em; }
+main.content :is(.level2, .lab, .graph, .weights) { min-width: 0; }
 main table.table, main div.callout, main div.callout .callout-body { font-size: .96em; }
 main.content :is(h1,h2,.cover-title) { overflow-wrap: anywhere; }
 main.content .table { width: 100%; }
@@ -35,26 +49,34 @@ main.content .lab:has(.vertices button:disabled) .lab-label { display: block; }
 [data-theme="dark"] .reader-moon, [data-theme="light"] .reader-sun { display: none; }
 
 @media (min-width: 992px) {
-  main.content { margin-top: 0; }
+  #quarto-content main.content { margin-top: 0; padding-top: 0; }
   main.content > .reader-tools {
-    position: sticky; top: 0; z-index: 20; margin-bottom: 1.45rem;
-    padding: 11px 0; border-bottom: 1px solid var(--line); background: var(--paper);
+    position: sticky; top: 0; z-index: 20; margin-bottom: .96rem;
+    padding: 6px 0; border-bottom: 1px solid var(--line); background: var(--paper);
   }
   html { scroll-padding-top: 65px; }
   html[data-sidebar="closed"] #quarto-content #quarto-sidebar { display: none !important; }
-  html[data-sidebar="closed"] #quarto-content.page-columns {
-    grid-template-columns:
-      [screen-start screen-start-inset page-start page-start-inset body-start-outset body-start]
-      minmax(3rem, 1fr) [body-content-start] minmax(0, 760px)
-      [body-content-end] 2rem [body-end body-end-outset] minmax(182px, 1fr)
-      [page-end-inset page-end screen-end-inset screen-end];
+  html:not([data-sidebar="closed"]) #quarto-content.page-columns {
+    --rail: clamp(225px, 18vw, 248px);
   }
-  html[data-sidebar="closed"] #quarto-margin-sidebar { max-width: 235px; }
+  #quarto-content nav#quarto-sidebar {
+    min-width: 0; width: 100%; padding: 0 .74rem;
+  }
+  #quarto-sidebar > :is(.sidebar-header, .sidebar-menu-container, .sidebar-header + div) {
+    margin: 0 !important; padding: 0 !important;
+  }
+  #quarto-sidebar .sidebar-title { margin: .65rem 0 .8rem !important; }
+  #quarto-sidebar .sidebar-title a { font-size: .99rem; }
+  #quarto-sidebar .sidebar-title a::before { width: 27px; height: 27px; margin-right: 7px; }
+  #quarto-sidebar .sidebar-item-container { min-height: 33px; padding-block: .32rem; }
+  #quarto-sidebar .sidebar-section { margin-bottom: .55rem !important; }
+  #quarto-sidebar .sidebar-item-section { margin-top: .42rem; }
 }
 @media (max-width: 991.98px) {
-  .quarto-secondary-nav .container-fluid { align-items: center; padding: 3px 12px; gap: 4px; min-height: 48px; }
+  #quarto-header .quarto-secondary-nav { padding-inline: 0; }
+  .quarto-secondary-nav .container-fluid { align-items: center; padding: 3px 9px; gap: 4px; min-height: 48px; }
   .quarto-secondary-nav .container-fluid button.quarto-search-button { padding: 6px; flex: none; }
-  .quarto-secondary-nav .container-fluid .quarto-btn-toggle { flex: none; padding: 6px; }
+  .quarto-secondary-nav .container-fluid .quarto-btn-toggle { flex: none; padding: 6px; margin-inline-start: 0; }
   .quarto-secondary-nav .quarto-page-breadcrumbs { min-width: 0; overflow: hidden; margin-left: 0; padding: 0; }
   .quarto-secondary-nav .quarto-page-breadcrumbs .breadcrumb { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .quarto-secondary-nav .quarto-page-breadcrumbs .breadcrumb-item:not(:last-child),
@@ -63,14 +85,46 @@ main.content .lab:has(.vertices button:disabled) .lab-label { display: block; }
   .reader-tools { flex-shrink: 0; gap: 5px; }
   .reader-tools .reader-sidebar { display: none; }
   .reader-size { padding-right: 5px; }
-  main.content { margin-top: 1.3rem; }
+  main.content { margin-top: .9rem; }
   main.content h1.title { font-size: 1.92em; }
 }
 @media (max-width: 520px) {
   .quarto-secondary-nav .container-fluid nav.quarto-page-breadcrumbs { display: none; }
   .quarto-secondary-nav .container-fluid .reader-tools { margin-right: auto; }
   main.content h1.title { font-size: 1.75em; }
-  main.content h2 { font-size: 1.4em; }
+  main.content h2 { font-size: 1.3em; }
   main table.table { display: block; overflow-x: auto; }
   main .cover-title { font-size: 1.88em; }
+}
+
+/* Let the explanation and the live example share a row when both fit. */
+.example { margin-block: 1.15em; }
+#overview .deck p, .reading-path p { text-wrap: pretty; }
+.example h2 { margin-top: 0; }
+#overview .example > .lab { margin-bottom: 1em; }
+.example > :last-child, .example > section > :last-child { margin-bottom: 0; }
+.reading-path {
+  display: grid; grid-template-columns: 1fr; gap: .9em 1.3em;
+  list-style: decimal-leading-zero inside; padding: 0; margin: 0;
+}
+.reading-path li { border-top: 1px solid var(--line); padding-top: .6em; }
+.reading-path li::marker { color: var(--muted); font: 500 .8em/1.4 var(--sans); }
+.reading-path a { font-size: 1.06em; font-weight: 600; text-decoration: none; }
+.reading-path a:hover { text-decoration: underline; }
+.reading-path p { margin: .26em 0 0; font-size: .94em; color: var(--muted); line-height: 1.45; }
+@container (min-width: 32em) {
+  .reading-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 54em) and (min-width: 920px) {
+  .example {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(490px, 50%);
+    grid-template-rows: auto auto 1fr; column-gap: 2em;
+  }
+  .example > :is(.lab, .weights) {
+    grid-column: 2; grid-row: 1 / 4; margin: 0; align-self: start;
+  }
+  .example > :not(.lab, .weights) { grid-column: 1; }
+  #overview .example { grid-template-rows: auto; align-items: center; }
+  #overview .example > .lab { grid-row: 1; align-self: center; margin-bottom: 0; }
+  .reading-path { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

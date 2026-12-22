@@ -78,10 +78,10 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="reading.css">
-<link rel="stylesheet" href="reading-theme.css">
-<script src="reading.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="reading.css?v=2">
+<link rel="stylesheet" href="reading-theme.css?v=2">
+<script src="reading.js?v=2"></script>
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -174,20 +174,6 @@ ul.task-list li input[type="checkbox"] {
     </div>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
-  <ul class="collapse">
-  <li><a href="#two-questions" id="toc-two-questions" class="nav-link" data-scroll-target="#two-questions">One graph, two questions</a></li>
-  <li><a href="#path" id="toc-path" class="nav-link" data-scroll-target="#path">Reading path</a></li>
-  </ul></li>
-  </ul>
-</nav>
-    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
@@ -219,8 +205,9 @@ ul.task-list li input[type="checkbox"] {
 <p>Sampling &amp; Counting</p>
 </div>
 <div class="deck">
-<p>How many ways can you choose vertices of a graph so that no two are neighbors? How would you pick one of those choices uniformly at random?</p>
+<p>How many vertex sets contain no adjacent pair? How can we sample one uniformly at random?</p>
 </div>
+<div class="example">
 <section class="lab" aria-label="Interactive independent sets">
   <div class="graph">
     <div class="lattice">
@@ -239,11 +226,17 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="two-questions">One graph, two questions</h2>
 <p>The blue vertices form an <strong>independent set</strong>. Try to add another vertex. If a neighbor is already blue, you’ll have to remove it first.</p>
 <p><strong>Counting</strong> asks how many independent sets there are. This ladder has <strong>41</strong>, including the empty set.</p>
-<p><strong>Sampling</strong> asks for a random independent set. Under the uniform distribution, each of the 41 sets should appear with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>41</mn></mrow><annotation encoding="application/x-tex">1/41</annotation></semantics></math>, even the empty one.</p>
+<p><strong>Sampling</strong> asks for a random independent set. <strong>Sample</strong> picks uniformly from a list of all 41 sets. Each has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>41</mn></mrow><annotation encoding="application/x-tex">1/41</annotation></semantics></math>, even the empty one.</p>
 </section>
+</div>
 <section id="path" class="level2">
 <h2 class="anchored" data-anchor-id="path">Reading path</h2>
-<p>Start with <a href="./independent-sets.html">independent sets</a>, then see how <a href="./hard-core.html">the hard-core model</a> gives larger sets more weight. The last two chapters explain how to <a href="./self-reduction.html">turn counts into samples</a> and how to <a href="./glauber.html">sample one vertex at a time</a>.</p>
+<ol class="reading-path">
+<li><a href="./independent-sets.html">Independent sets</a><p>Why does this ladder have exactly 41 independent sets?</p></li>
+<li><a href="./hard-core.html">The hard-core model</a><p>Larger sets get more weight when λ&nbsp;&gt;&nbsp;1 and less when 0&nbsp;&lt;&nbsp;λ&nbsp;&lt;&nbsp;1.</p></li>
+<li><a href="./self-reduction.html">Self-reduction</a><p>Use counts to sample, then use samples to estimate a count.</p></li>
+<li><a href="./glauber.html">Glauber dynamics</a><p>How close to uniform can we get by updating one vertex at a time?</p></li>
+</ol>
 
 
 </section>

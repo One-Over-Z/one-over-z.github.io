@@ -30,16 +30,14 @@ html[data-theme="dark"] #quarto-sidebar { border-color: var(--line) !important; 
 html[data-theme="dark"] .sidebar-title a::before { filter: brightness(1.65); }
 html[data-theme="dark"] #quarto-sidebar .sidebar-item-text { color: var(--ink); }
 html[data-theme="dark"] #quarto-sidebar .sidebar-item-toggle.sidebar-link,
-html[data-theme="dark"] #quarto-sidebar .chapter-number,
-html[data-theme="dark"] #TOC a.nav-link {
+html[data-theme="dark"] #quarto-sidebar .chapter-number {
   color: var(--muted);
   border-color: var(--line);
 }
 html[data-theme="dark"] #quarto-sidebar .sidebar-item-container:has(> a.active) {
   background: var(--selected);
 }
-html[data-theme="dark"] #quarto-sidebar .sidebar-item-text:is(.active, :hover),
-html[data-theme="dark"] #TOC a.nav-link:is(.active, :hover) {
+html[data-theme="dark"] #quarto-sidebar .sidebar-item-text:is(.active, :hover) {
   color: var(--blue) !important;
   border-color: var(--blue);
 }

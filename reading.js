@@ -10,10 +10,11 @@
   let size = sizes.includes(saved.size) ? saved.size : 100;
   let theme = ['light', 'dark'].includes(saved.theme) ? saved.theme : null;
   let collapsed = saved.collapsed === true;
+  let searching = false;
 
   function apply() {
     root.dataset.theme = theme || (systemDark.matches ? 'dark' : 'light');
-    root.dataset.sidebar = collapsed ? 'closed' : 'open';
+    root.dataset.sidebar = collapsed && !searching ? 'closed' : 'open';
     root.style.setProperty('--book-size', size / 100 + 'rem');
   }
   apply();
@@ -47,8 +48,9 @@
     };
     function render() {
       apply();
-      label(sidebar, collapsed ? 'Show sidebar' : 'Hide sidebar');
-      sidebar.setAttribute('aria-expanded', String(!collapsed));
+      const expanded = root.dataset.sidebar === 'open';
+      label(sidebar, expanded ? 'Hide sidebar' : 'Show sidebar');
+      sidebar.setAttribute('aria-expanded', String(expanded));
       label(mode, root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
       reset.firstElementChild.textContent = size + '%';
       label(reset, 'Reset text size (currently ' + size + '%)');
@@ -63,7 +65,38 @@
       if (desktop.matches) main.prepend(controls);
       else header.before(controls);
     }
-    sidebar.onclick = () => { collapsed = !collapsed; save(); };
+    sidebar.onclick = () => {
+      collapsed = root.dataset.sidebar === 'open';
+      searching = false;
+      save();
+    };
+    // Quarto focuses an inline input on desktop. Reveal it without saving a new preference.
+    const openSearch = window.quartoOpenSearch;
+    if (openSearch) {
+      window.quartoOpenSearch = () => {
+        if (desktop.matches && collapsed) {
+          searching = true;
+          render();
+        }
+        openSearch();
+      };
+      // Quarto ignores shortcuts while the toggle still has focus after a click.
+      sidebar.addEventListener('keyup', e => {
+        if (e.key === '/' && desktop.matches) window.quartoOpenSearch();
+      });
+      function dismissSearch() {
+        if (!searching) return;
+        searching = false;
+        render();
+      }
+      document.addEventListener('keyup', e => {
+        if (e.key === 'Escape') dismissSearch();
+      });
+      document.addEventListener('click', e => {
+        if (searching && !e.target.closest('#quarto-sidebar, #quarto-search-results')) dismissSearch();
+      });
+      desktop.addEventListener('change', dismissSearch);
+    }
     minus.onclick = () => { size -= 5; save(); };
     plus.onclick = () => { size += 5; save(); };
     reset.onclick = () => { size = 100; save(); };

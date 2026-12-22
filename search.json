@@ -14,7 +14,7 @@
     "href": "index.html#two-questions",
     "title": "Sampling & Counting",
     "section": "One graph, two questions",
-    "text": "One graph, two questions\nThe blue vertices form an independent set. Try to add another vertex. If a neighbor is already blue, you’ll have to remove it first.\nCounting asks how many independent sets there are. This ladder has 41, including the empty set.\nSampling asks for a random independent set. Under the uniform distribution, each of the 41 sets should appear with probability 1/411/41, even the empty one.",
+    "text": "One graph, two questions\nThe blue vertices form an independent set. Try to add another vertex. If a neighbor is already blue, you’ll have to remove it first.\nCounting asks how many independent sets there are. This ladder has 41, including the empty set.\nSampling asks for a random independent set. Sample picks uniformly from a list of all 41 sets. Each has probability 1/41, even the empty one.",
     "crumbs": [
       "Overview"
     ]
@@ -24,7 +24,7 @@
     "href": "index.html#path",
     "title": "Sampling & Counting",
     "section": "Reading path",
-    "text": "Reading path\nStart with independent sets, then see how the hard-core model gives larger sets more weight. The last two chapters explain how to turn counts into samples and how to sample one vertex at a time.",
+    "text": "Reading path\nIndependent sets — Why does this ladder have exactly 41 independent sets?\nThe hard-core model — Larger sets get more weight when λ > 1 and less when 0 < λ < 1.\nSelf-reduction — Use counts to sample, then use samples to estimate a count.\nGlauber dynamics — How close to uniform can we get by updating one vertex at a time?",
     "crumbs": [
       "Overview"
     ]

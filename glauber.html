@@ -79,10 +79,10 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="reading.css">
-<link rel="stylesheet" href="reading-theme.css">
-<script src="reading.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="reading.css?v=2">
+<link rel="stylesheet" href="reading-theme.css?v=2">
+<script src="reading.js?v=2"></script>
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -175,18 +175,6 @@ ul.task-list li input[type="checkbox"] {
     </div>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#one-local-update" id="toc-one-local-update" class="nav-link active" data-scroll-target="#one-local-update">One local update</a></li>
-  <li><a href="#why-the-uniform-distribution" id="toc-why-the-uniform-distribution" class="nav-link" data-scroll-target="#why-the-uniform-distribution">Why the uniform distribution?</a></li>
-  <li><a href="#how-long-should-we-wait" id="toc-how-long-should-we-wait" class="nav-link" data-scroll-target="#how-long-should-we-wait">How long should we wait?</a></li>
-  </ul>
-</nav>
-    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
@@ -210,7 +198,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>The sampler in <a href="self-reduction.html" class="quarto-xref"><span>Chapter 3</span></a> asks for the number of completions at each step. What can we do if those counts are expensive? Keep a whole independent set and update just one vertex at a time.</p>
-<section id="one-local-update" class="level2">
+<section id="one-local-update" class="level2 example">
 <h2 class="anchored" data-anchor-id="one-local-update">One local update</h2>
 <p>Pick a vertex uniformly at random. If it has an occupied neighbor, leave it empty. Otherwise flip a fair coin to decide whether to occupy it. Repeat, starting from any independent set.</p>
 <section class="lab" aria-label="Interactive independent sets">
