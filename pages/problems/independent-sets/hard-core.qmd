@@ -1,0 +1,31 @@
+# The hard-core model {#sec-hardcore}
+
+What if we want to favor arrangements that seat more people? Give each occupied seat a factor of $\lambda>0$, called the **activity**. A set of size $k$ gets weight $\lambda^k$.
+
+## From weights to probabilities
+
+Add up all the weights to get the **partition function** $Z_G(\lambda)$. Divide each weight by that total to get the probability of the set.
+
+$$
+Z_G(\lambda)=\sum_{I\in\mathcal I(G)}\lambda^{|I|},
+\qquad
+\mu_\lambda(I)=\frac{\lambda^{|I|}}{Z_G(\lambda)}.
+$$ {#eq-hardcore}
+
+For the ladder in @sec-sets, group sets by size. There is one empty set, eight singletons, eighteen pairs, twelve triples and two sets of size four. Thus
+
+$$
+Z_G(\lambda)=1+8\lambda+18\lambda^2+12\lambda^3+2\lambda^4.
+$$
+
+## What changes with activity? {.example}
+
+{{< include components/_activity.qmd >}}
+
+At $\lambda=1$ every *set* is equally likely. The most likely *size* is two because there are eighteen ways to pick a pair.
+
+At $\lambda=2$ a particular pair is four times as likely as the empty set. The two largest sets still account for only $32/217$ of the probability. There are many more ways to choose three seats than four.
+
+## The two tasks, revisited
+
+Counting now means evaluating $Z_G(\lambda)$. Sampling means drawing a set from $\mu_\lambda$. Set $\lambda=1$ to recover the original questions.

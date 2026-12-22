@@ -1,0 +1,17 @@
+# Further reading {.unnumbered}
+
+## Sampling and counting {#jvv}
+
+Mark R. Jerrum, Leslie G. Valiant and Vijay V. Vazirani (1986). [Random generation of combinatorial structures from a uniform distribution](https://doi.org/10.1016/0304-3975%2886%2990174-X). *Theoretical Computer Science* **43**, 169–188.
+
+Start with the introduction. The key question is which features of [the vertex deletion argument](self-reduction.qmd) survive for other combinatorial objects.
+
+## Markov chains and mixing
+
+David A. Levin and Yuval Peres, with contributions by Elizabeth L. Wilmer. [Markov Chains and Mixing Times](https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf), second edition.
+
+Read Chapter 3 for Glauber dynamics and Chapter 4 for total variation distance and mixing time. Keep the [ladder experiment](glauber.qmd) in mind. How could you tell whether it still remembers where it started?
+
+## A question to take away
+
+On a ladder, remembering the last column was enough to [count exactly](independent-sets.qmd#why-41). Imagine making the ladder wider and wider. How many different boundary patterns would you now need to remember? And what does a single step of Glauber dynamics need to know?

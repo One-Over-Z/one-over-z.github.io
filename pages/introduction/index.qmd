@@ -1,0 +1,36 @@
+# Overview {.unnumbered}
+
+::: {.kicker}
+A short guide to discrete algorithms
+:::
+
+::: {.cover-title role="heading" aria-level="1"}
+Sampling & Counting
+:::
+
+::: {.deck}
+How many vertex sets contain no adjacent pair? How can we sample one uniformly at random?
+:::
+
+:::: {.example}
+
+{{< include components/_ladder.qmd >}}
+
+## One graph, two questions {#two-questions}
+
+The blue vertices form an **independent set**. Try to add another vertex. If a neighbor is already blue, you’ll have to remove it first.
+
+**Counting** asks how many independent sets there are. This ladder has **41**, including the empty set.
+
+**Sampling** asks for a random independent set. **Sample** picks uniformly from a list of all 41 sets. Each has probability $1/41$, even the empty one.
+
+::::
+
+## Reading path {#path}
+
+<ol class="reading-path">
+<li><a href="./independent-sets.html">Independent sets</a><p>Why does this ladder have exactly 41 independent sets?</p></li>
+<li><a href="./hard-core.html">The hard-core model</a><p>Larger sets get more weight when λ&nbsp;&gt;&nbsp;1 and less when 0&nbsp;&lt;&nbsp;λ&nbsp;&lt;&nbsp;1.</p></li>
+<li><a href="./self-reduction.html">Self-reduction</a><p>Use counts to sample, then use samples to estimate a count.</p></li>
+<li><a href="./glauber.html">Glauber dynamics</a><p>How close to uniform can we get by updating one vertex at a time?</p></li>
+</ol>

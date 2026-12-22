@@ -1,0 +1,8 @@
+~~~{=html}
+<div class="weights">
+<label for="activity">Activity <span>λ = <output id="activity-value">1</output></span></label>
+<input type="range" id="activity" min="-3" max="3" step="1" value="0" aria-label="Activity, powers of two">
+<div class="bars" aria-label="Probability by set size"></div>
+<div class="summary" aria-live="polite"></div>
+</div>
+~~~

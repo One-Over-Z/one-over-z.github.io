@@ -1,0 +1,27 @@
+# Glauber dynamics {#sec-glauber}
+
+The sampler in @sec-reduction asks for the number of completions at each step. What can we do if those counts are expensive? Keep a whole independent set and update just one vertex at a time.
+
+## One local update {.example}
+
+Pick a vertex uniformly at random. If it has an occupied neighbor, leave it empty. Otherwise flip a fair coin to decide whether to occupy it. Repeat, starting from any independent set.
+
+{{< include components/_ladder.qmd >}}
+
+The outlined vertex marks the last update. Several steps in a row can leave the set unchanged. Even a blocked vertex uses up a step.
+
+## Why the uniform distribution?
+
+Imagine that the starting set is already uniform. Fix the state of every vertex except the one being updated. Either the remaining vertex must be empty, or both choices are legal and equally likely. Our rule draws from precisely this conditional distribution. It therefore preserves the uniform law.
+
+For the weighted law in @eq-hardcore, the two allowed choices have weights $1$ and $\lambda$. The probability of occupying an unblocked vertex becomes
+
+$$
+\frac{\lambda}{1+\lambda}.
+$$
+
+## How long should we wait?
+
+Every set can reach the empty set by successive removals, and from there we can build any other set. The chain can also stay put. On a finite graph these facts guarantee convergence to the stationary law.
+
+**Mixing time** measures how long it takes to get close to that law from the worst starting set. A single update is cheap. Whether the total sampling algorithm is fast depends on how many updates it needs.

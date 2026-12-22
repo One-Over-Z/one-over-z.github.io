@@ -1,0 +1,36 @@
+# Self-reduction {#sec-reduction}
+
+Suppose someone gives you a counter for every smaller graph. Can you use it to sample a uniformly random independent set of the original graph?
+
+## Counts give the right coin
+
+Pick a vertex $v$. Every independent set falls into exactly one of two groups.
+
+- **Leave $v$ out.** Delete $v$. Any independent set of the remaining graph works.
+- **Put $v$ in.** Delete $v$ and all its neighbors, together denoted by $N[v]$. Any independent set of what remains can be completed by adding $v$.
+
+Write $Z(G)$ for the number of independent sets. The two groups give
+
+$$
+Z(G)=Z(G-v)+Z(G-N[v]).
+$$
+
+Choose a group with probability proportional to its count. Repeat on the smaller graph. A group with $m$ completions has probability $m/Z(G)$, and each completion then gets probability $1/m$ within the group. Their product is exactly $1/Z(G)$.
+
+On our ladder, vertex $a$ appears in 12 of the 41 sets. The first coin should come up “in” with probability $12/41$.
+
+## Samples give the count
+
+Now suppose we can sample on every smaller graph, including $G$ itself. Delete the vertices one at a time until only the empty graph remains. At step $i$, let $p_i$ be the probability that a uniform independent set of the current graph $G_i$ omits the next vertex.
+
+$$
+p_i=\frac{Z(G_{i+1})}{Z(G_i)},
+\qquad
+\prod_{i=1}^n p_i=\frac{1}{Z(G)}.
+$$
+
+All intermediate counts cancel. Each $p_i$ is at least $1/2$, since removing the vertex maps sets containing it injectively to sets omitting it. We can estimate these probabilities from repeated samples without waiting for a rare event.
+
+::: {.callout-note title="The general result"}
+For self-reducible counting problems in the [Jerrum–Valiant–Vazirani framework](reading.qmd#jvv), efficient almost-uniform generation and efficient randomized approximate counting are equivalent. The identities above illustrate the idea. A proof also controls how approximation errors accumulate.
+:::

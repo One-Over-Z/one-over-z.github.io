@@ -1,0 +1,41 @@
+project:
+  type: book
+  output-dir: _site
+  resources:
+    - assets/
+
+book:
+  title: "Sampling & Counting"
+  search: true
+  favicon: assets/images/mark.svg
+  sidebar:
+    style: docked
+    collapse-level: 2
+  chapters:
+    - index.qmd
+    - part: Foundations
+      chapters:
+        - independent-sets.qmd
+        - hard-core.qmd
+    - part: Algorithms
+      chapters:
+        - self-reduction.qmd
+        - glauber.qmd
+    - reading.qmd
+
+format:
+  html:
+    theme: cosmo
+    html-math-method: mathml
+    toc: false
+    number-depth: 1
+    css:
+      - assets/css/style.css
+      - assets/css/reading.css
+      - assets/css/reading-theme.css
+    include-in-header:
+      text: |
+        <script src="assets/js/reading.js"></script>
+    include-after-body:
+      text: |
+        <script src="assets/js/examples.js"></script>

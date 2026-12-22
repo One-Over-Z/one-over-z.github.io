@@ -1,0 +1,32 @@
+# Independent sets {#sec-sets}
+
+Imagine eight seats arranged in two rows. Friends can sit diagonally across from each other, but seats sharing an edge must never both be occupied.
+
+## What counts as a choice? {.example}
+
+Draw a vertex for each seat and an edge for each forbidden pair. An **independent set** is a subset of vertices containing no edge. We write $\mathcal I(G)$ for the family of all such sets.
+
+{{< include components/_ladder.qmd >}}
+
+You can choose all four vertices $a,c,f,h$. You can also choose just $a$, or no vertices at all. All three choices count.
+
+## Why 41? {#why-41}
+
+Look at one column. It can be empty, have its top seat occupied, or have its bottom seat occupied. Both seats together would violate the rule.
+
+Let $E$ count arrangements ending in an empty column, and $T,B$ count arrangements ending at the top or bottom. To append an empty column, any arrangement works. To append a top seat, the previous column must be empty or end at the bottom.
+
+| Columns | Empty | Top | Bottom | Total |
+|:--------|------:|----:|-------:|------:|
+| 1 | 1 | 1 | 1 | 3 |
+| 2 | 3 | 2 | 2 | 7 |
+| 3 | 7 | 5 | 5 | 17 |
+| 4 | 17 | 12 | 12 | **41** |
+
+Only the last column matters for the next choice. This is why a small table can count a long ladder.
+
+## A first sampling mistake
+
+Suppose you pick one of the three possibilities for the first column with equal probability. The chance of leaving it empty is then $1/3$. By symmetry, the table tells us that **17 of the 41** sets have an empty first column. The correct probability is $17/41$.
+
+[Self-reduction](self-reduction.qmd) turns that observation into an algorithm.

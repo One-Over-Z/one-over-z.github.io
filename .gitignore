@@ -1,0 +1,5 @@
+.DS_Store
+.quarto/
+_build/
+__pycache__/
+.venv/
