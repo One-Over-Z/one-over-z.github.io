@@ -1,27 +1,31 @@
 # One Over Z · Sampling & Counting
 
-An English guide for readers who know basic probability and algorithms. The first four chapters follow one ladder graph with 41 independent sets.
+[Read the English guide](https://one-over-z.github.io/) · [First reading path](https://github.com/One-Over-Z/one-over-z.github.io/issues/1) · [Second reading path](https://github.com/One-Over-Z/one-over-z.github.io/issues/2)
 
-**Private draft.** Keep GitHub Pages and automatic publishing off during review. Use the checkboxes in the two issues below to track progress.
+The current preview follows one ladder graph through four chapters. The intended reader knows basic probability and algorithms. Check the boxes in the linked issues as the work progresses.
 
 ## [#1 · First reading path](https://github.com/One-Over-Z/one-over-z.github.io/issues/1)
 
-The English Quarto draft, references and three interactive examples are ready locally. Bring the sources into the repository, check the preview and agree on access, bylines and reuse terms.
+- [x] Draft the overview, four chapters and further reading in English.
+- [x] Verify the ladder counts, all internal links and the three interactive examples in the local build.
+- [x] Make the original repository public and add the compiled website for GitHub Pages.
 
-| Review | Question for the reader |
+### Before the first reader test
+
+| Page | What to check |
 | --- | --- |
-| Start Here | What are we counting, and how can counts guide a random choice? |
-| Independent sets and the hard-core model | Why can all sets be equally likely while their sizes have different probabilities? |
-| Self-reduction and Glauber dynamics | How do samples help estimate a count? Why does a local update preserve the target law without necessarily drawing a fresh sample? |
+| [Overview](https://one-over-z.github.io/) | Describe how Sample draws from the 41 sets. Clarify how changing λ favors smaller or larger sets. |
+| [Independent sets](https://one-over-z.github.io/independent-sets.html) | Can a reader derive 17/41 for an empty first column? |
+| [The hard-core model](https://one-over-z.github.io/hard-core.html) | Why does each set have probability 1/41 at λ = 1 while size two has probability 18/41? |
+| [Self-reduction](https://one-over-z.github.io/self-reduction.html) | Connect the two definitions of Z and illustrate how to estimate the count from a product of probabilities. |
+| [Glauber dynamics](https://one-over-z.github.io/glauber.html) | Compare Step with Sample. Fix the hidden step counter at intermediate widths and the search snippet for the widget. |
 
-Ask two newcomers to read independently for 30 minutes. Revise the passages that trip them up. Finish when both can explain the two directions between sampling and counting and the difference between **Sample** and **Step**.
+Ask two newcomers to read independently for 30 minutes. Record the first sentence that stops each reader. Revise shared sticking points and check that both readers can explain how counting and sampling help each other.
 
 ## [#2 · Second reading path](https://github.com/One-Over-Z/one-over-z.github.io/issues/2)
 
-Compare rapid mixing and correlation decay through a shared hard-core model overview. Give the graph family, parameter range, guarantee, runtime and original reference for each result. Try the structure on a second model before adding indexes by model and by method.
+Compare rapid mixing and correlation decay through a shared hard-core model overview. State the graph family, parameter range, guarantee, runtime and original reference for each result. Try the structure on a second model before adding indexes by model and method.
 
-## Publication is on hold
+## Publishing
 
-- [ ] Agree on what to share. Review the sources, history and discussions before changing repository visibility. Decide separately who should be able to read the website.
-- [ ] If the team chooses GitHub Pages, check the publishing settings and the build output in `dist/` before enabling deployment.
-- [ ] Once released, check navigation, equations, search for “Glauber”, **Sample**, the activity slider and **Step**. Add the verified URL to the repository description.
+The repository contains the generated website. Keep the editable Quarto sources separate until the team agrees on their location, authorship and reuse terms. Verify navigation, search, formulas, Sample, the activity slider and Step after each release.
